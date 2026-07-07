@@ -1,12 +1,12 @@
 # R.P.Bark
 
-R.P.Bark is a pixel art side-scrolling RPG prototype from a dog's point of view, built in Godot 4.6.
+R.P.Bark is a pixel art side-scrolling RPG prototype from a dog's point of view, built in Godot 4.7.
 
 Right now this repository is the game's scaffold: a small playable foundation with movement, stamina-backed running, jumping, visual barking, parallax background layers, dog sprite state switching, and a tiny pause/save/load menu. The goal is to keep that base simple, readable, and easy to extend into a real RPG.
 
 ## Current State
 
-- engine: Godot `4.6.x`
+- engine: Godot `4.7.x`
 - main scene: `res://scenes/street.tscn`
 - player scene: `res://scenes/player.tscn`
 - current gameplay: walk, stamina-backed run, jump, bark a visual sound wave, collide with terrain, view parallax scenery, save/load player position and stamina from the Esc menu
@@ -16,13 +16,13 @@ Right now this repository is the game's scaffold: a small playable foundation wi
 Use the local Godot binary noted in `AGENTS.md`:
 
 ```bash
-~/Desktop/Godot_v4.6.2-stable_linux.x86_64 --path /home/edward/Documents/rpbark
+~/Desktop/Godot_v4.7-stable_linux.x86_64 --path /home/edward/Documents/rpbark
 ```
 
 Headless validation:
 
 ```bash
-~/Desktop/Godot_v4.6.2-stable_linux.x86_64 --headless --path /home/edward/Documents/rpbark --quit
+~/Desktop/Godot_v4.7-stable_linux.x86_64 --headless --path /home/edward/Documents/rpbark --quit
 ```
 
 ## Repository Layout

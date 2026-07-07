@@ -30,13 +30,13 @@ Review anything that will be part of the release commit. If `project.godot` chan
 Run headless Godot validation:
 
 ```bash
-~/Desktop/Godot_v4.6.2-stable_linux.x86_64 --headless --path /home/edward/Documents/rpbark --quit
+~/Desktop/Godot_v4.7-stable_linux.x86_64 --headless --path /home/edward/Documents/rpbark --quit
 ```
 
 Open the game once and do a quick smoke test:
 
 ```bash
-~/Desktop/Godot_v4.6.2-stable_linux.x86_64 --path /home/edward/Documents/rpbark
+~/Desktop/Godot_v4.7-stable_linux.x86_64 --path /home/edward/Documents/rpbark
 ```
 
 Check the current prototype basics:
@@ -83,8 +83,8 @@ mkdir -p ../../tmp/rpbark-v0.0.1-alpha.0/linux
 Export release builds:
 
 ```bash
-~/Desktop/Godot_v4.6.2-stable_linux.x86_64 --headless --path /home/edward/Documents/rpbark --export-release "Windows Desktop" ../../tmp/rpbark-v0.0.1-alpha.0/windows/R.P.Bark.exe
-~/Desktop/Godot_v4.6.2-stable_linux.x86_64 --headless --path /home/edward/Documents/rpbark --export-release "Linux" ../../tmp/rpbark-v0.0.1-alpha.0/linux/R.P.Bark.x86_64
+~/Desktop/Godot_v4.7-stable_linux.x86_64 --headless --path /home/edward/Documents/rpbark --export-release "Windows Desktop" ../../tmp/rpbark-v0.0.1-alpha.0/windows/R.P.Bark.exe
+~/Desktop/Godot_v4.7-stable_linux.x86_64 --headless --path /home/edward/Documents/rpbark --export-release "Linux" ../../tmp/rpbark-v0.0.1-alpha.0/linux/R.P.Bark.x86_64
 ```
 
 Zip the platform folders for upload:
@@ -125,7 +125,7 @@ First test alpha for the tiny side-scrolling RPG prototype.
 
 ## Test Notes
 
-- exported from Godot 4.6.2
+- exported from Godot 4.7
 - smoke-tested on Linux before upload
 ```
 
@@ -170,4 +170,3 @@ After publishing:
 - add any missed steps back to this protocol while the memory is fresh
 
 If a release needs to be corrected after publishing, prefer a new pre-release tag such as `v0.0.1-alpha.1` instead of moving an already-pushed release tag.
-

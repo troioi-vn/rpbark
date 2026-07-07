@@ -4,7 +4,7 @@ This file gives working guidance for agents collaborating in this repository.
 
 ## Project Summary
 
-- Engine: Godot `4.6.x`
+- Engine: Godot `4.7.x`
 - Project name: `R.P.Bark`
 - Genre direction: pixel art side-scrolling RPG from a dog's point of view
 - Current scope: a tiny 2D side-scroller prototype that serves as scaffolding for the full game
@@ -31,14 +31,14 @@ Keep this structure simple. Prefer:
 Use this Godot binary on this machine:
 
 ```bash
-~/Desktop/Godot_v4.6.2-stable_linux.x86_64
+~/Desktop/Godot_v4.7-stable_linux.x86_64
 ```
 
 Useful commands:
 
 ```bash
-~/Desktop/Godot_v4.6.2-stable_linux.x86_64 --path /home/edward/Documents/rpbark
-~/Desktop/Godot_v4.6.2-stable_linux.x86_64 --headless --path /home/edward/Documents/rpbark --quit
+~/Desktop/Godot_v4.7-stable_linux.x86_64 --path /home/edward/Documents/rpbark
+~/Desktop/Godot_v4.7-stable_linux.x86_64 --headless --path /home/edward/Documents/rpbark --quit
 ```
 
 When making scene or script changes, prefer validating with the headless command before finishing.

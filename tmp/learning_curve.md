@@ -102,6 +102,7 @@ Comfort level:
 - learned that screen-reading shaders can create distortion without changing the underlying world nodes
 - validated the project with local Godot executable
 - learned the basic idea of desktop export
+- upgraded the local project baseline from Godot 4.6.2 to Godot 4.7 and refreshed docs/config references
 
 ## Tools / Editor Ideas Touched
 
@@ -117,6 +118,7 @@ Comfort level:
 - `git log` / commit history as a learning and orientation tool
 - export dialog
 - headless project validation
+- engine version migration as a small, explicit project maintenance task
 
 ## Current Mental Model
 
