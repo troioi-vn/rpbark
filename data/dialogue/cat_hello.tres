@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/dialogue_line.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/data/dialogue_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/cat_portrait.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/ui/portraits/dog_portrait.png" id="4"]
+
+[sub_resource type="Resource" id="line_1"]
+script = ExtResource("1")
+speaker_key = "SPEAKER_CAT"
+text_key = "CAT_HELLO"
+portrait = ExtResource("3")
+portrait_on_right = true
+
+[sub_resource type="Resource" id="line_2"]
+script = ExtResource("1")
+speaker_key = "SPEAKER_DOG"
+text_key = "DOG_HELLO"
+portrait = ExtResource("4")
+
+[resource]
+script = ExtResource("2")
+lines = Array[ExtResource("1")]([SubResource("line_1"), SubResource("line_2")])

@@ -17,26 +17,25 @@ The player currently owns:
 - stamina for run movement
 - visual bark wave spawning
 - facing direction
+- interaction with the closest `Interactable`
 - camera follow through the player scene camera
 - animation switching for walk, run, run idle, and jump
 
 The player does not currently own:
 
 - combat
-- bark collision or NPC/enemy reactions
-- interaction
+- how characters react to a bark
 - collectibles
 - dialogue
 - state machines beyond simple animation selection
 
 ## Input
 
-- `ui_left` and `ui_right`: horizontal movement
-- `ui_accept`: jump
-- `bark`: visual bark wave, mapped to `B`
-- `Shift`: toggle run mode on or off
+The project has its own input actions, set by physical key position: `move_left`, `move_right`, `jump`, `run`, `interact`, `bark`, `inventory`, `pause`. The README lists the keys and buttons.
 
-Run mode is a toggle, not a hold action.
+Run is held by default. `Settings.run_toggle` turns it into a toggle.
+
+`set_controls_enabled(false)` makes the dog stand still and ignore its actions. Dialogue uses it.
 
 ## Movement
 
@@ -48,16 +47,20 @@ Current tuning values live in `scripts/player.gd`.
 - floor acceleration: `1400.0`
 - floor deceleration: `1800.0`
 - max stamina: `100.0`
-- run stamina drain: `1.0` per second
-- stamina recovery: `1.0` per second
+- run stamina drain: `3.0` per second
+- stamina recovery: `6.0` per second
 - stamina recovery delay: `1.0` second
-- depletion resume threshold: `10%`
+- depletion resume threshold: `25%`
+- jump cut: `0.45` of the upward speed is kept when jump is released early
+- coyote time: `0.1` seconds to jump after leaving a ledge
+- jump buffer: `0.12` seconds to press jump before landing
 
 Current design intent:
 
 - run keeps the brisk prototype pace that existed before run mode was added
 - walk is deliberately slower for more readable footwork
-- Shift remains a run toggle, but stamina decides whether run speed is currently available
+- stamina decides whether run speed is currently available
+- full stamina lasts about 33 seconds, which sets the length of the chase in the opening
 - movement feel is still prototype-level and expected to be tuned further
 
 ## Player State
@@ -73,16 +76,16 @@ The state is intentionally kept inside the player script for now:
 
 Running has two layers:
 
-- `run_mode_enabled`: whether Shift has toggled run mode on
+- `run_mode_enabled`: whether the player wants to run
 - `actual_run_movement`: whether this physics frame is spending stamina and using run speed
 
 Actual run movement requires run mode, horizontal input, stamina above zero, and no depletion lockout. Standing still with run mode enabled does not spend stamina.
 
-When stamina reaches zero, the dog automatically moves at walk speed. Stamina begins recovering after the recovery delay. If stamina was fully depleted, run speed becomes available again only after stamina has refilled to at least `10%`.
+When stamina reaches zero, the dog automatically moves at walk speed. Stamina begins recovering after the recovery delay. If stamina was fully depleted, run speed becomes available again only after stamina has refilled to at least `25%`.
 
 ## Barking
 
-Pressing `B` spawns a visual-only bark wave from the dog's facing side.
+Barking plays a sound and spawns a bark wave from the dog's facing side. Every node in the `bark_listeners` group within 700 px gets a `hear_bark(origin)` call. The cat is startled, and one of the owners looks back.
 
 - input action: `bark`
 - wave scene: `res://scenes/bark_wave.tscn`
@@ -93,34 +96,13 @@ The bark wave is a short-lived expanding ring that uses a `CanvasItem` shader to
 
 Current bark limits:
 
-- no sound yet
 - no stamina cost
-- no collision or `Area2D`
-- no NPC/enemy reaction yet
+- the ring is only visual, hearing is a distance check
 - short cooldown to keep repeated barks visually readable
 
-## HUD
+## Origin
 
-The street scene has an always-visible stamina HUD under its `CanvasLayer`.
-
-- HUD scene node: `CanvasLayer/StaminaHud`
-- HUD script: `res://scripts/stamina_hud.gd`
-- display: `Stamina` label plus a horizontal `ProgressBar`
-
-The HUD reads the current player value on startup and then follows the player's `stamina_changed(current, maximum)` signal.
-
-## Save / Load
-
-The pause menu save file now stores:
-
-- player position
-- current stamina
-
-Save path:
-
-- `user://savegame.cfg`
-
-On load, stamina is restored through `player.set_stamina(...)`, which clamps the loaded value between `0` and `max_stamina` and emits the update signal for the HUD. `max_stamina` is not saved yet; it remains code tuning until the project has a fuller progression/stat system.
+The player's position is the point on the ground under the middle of the dog. `NECK_OFFSET` is where the chain is attached.
 
 ## Animation Rules
 
@@ -147,7 +129,6 @@ Current player animation assets:
 
 - `assets/player/walk_sheet.png`
 - `assets/player/run_sheet.png`
-- `assets/player/jump_right.png`
 
 Sprite-sheet assumptions:
 

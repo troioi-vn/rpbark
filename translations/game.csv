@@ -1,0 +1,49 @@
+keys,en
+TITLE_CONTINUE,Continue
+TITLE_NEW_GAME,New game
+TITLE_SETTINGS,Settings
+TITLE_QUIT,Quit
+TITLE_OVERWRITE,Start over? Your current save will be replaced.
+TITLE_OVERWRITE_YES,Start over
+TITLE_OVERWRITE_NO,Cancel
+TITLE_LOAD_FAILED,This save can't be read.
+PAUSE_TITLE,Paused
+PAUSE_CONTINUE,Continue
+PAUSE_SAVE,Save
+PAUSE_LOAD,Load
+PAUSE_SETTINGS,Settings
+PAUSE_TO_TITLE,Title screen
+PAUSE_SAVED,Saved
+PAUSE_SAVED_CHECKPOINT,Saved at the last checkpoint
+PAUSE_SAVE_FAILED,Save failed
+PAUSE_NO_SAVE,No save found
+PAUSE_CONTROLS,"Move {move}   Run {run}   Jump {jump}
+Interact {interact}   Bark {bark}   Inventory {inventory}"
+SETTINGS_TITLE,Settings
+SETTINGS_MASTER,Volume
+SETTINGS_EFFECTS,Effects
+SETTINGS_FULLSCREEN,Fullscreen
+SETTINGS_RUN_TOGGLE,"Tap to run, no holding"
+SETTINGS_BACK,Back
+INVENTORY_TITLE,Inventory
+INVENTORY_EMPTY,Nothing in the bag yet.
+INVENTORY_CLOSE,Close
+HUD_STAMINA,Stamina
+TOAST_AUTOSAVE,Saved
+TOAST_ITEM,Found: {item}
+HINT_MOVE,{move} Move
+HINT_YANK,One link is rusty. Go back past the post and run at it: {run} + {move}
+HINT_CHASE,{run} Run!
+PROMPT_TALK,{interact} Talk
+SPEAKER_DOG,Dog
+SPEAKER_CAT,Cat
+CAT_HELLO,Hello.
+DOG_HELLO,Hello.
+ITEM_TENNIS_BALL,Tennis ball
+ITEM_TENNIS_BALL_DESC,Chewed on one side. The good side.
+ITEM_OLD_COLLAR_TAG,Old collar tag
+ITEM_OLD_COLLAR_TAG_DESC,The phone number is too scratched to read.
+ITEM_STREET_SNACK,Street snack
+ITEM_STREET_SNACK_DESC,Someone dropped it. Their loss.
+ITEM_BROKEN_LINK,Broken link
+ITEM_BROKEN_LINK_DESC,It held for a long time. Then it didn't.

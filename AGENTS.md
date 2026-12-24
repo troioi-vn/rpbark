@@ -4,20 +4,23 @@ This file gives working guidance for agents collaborating in this repository.
 
 ## Project Summary
 
-- Engine: Godot `4.7.x`
+- Engine: Godot `4.8.x`
 - Project name: `R.P.Bark`
 - Genre direction: pixel art side-scrolling RPG from a dog's point of view
 - Current scope: a tiny 2D side-scroller prototype that serves as scaffolding for the full game
-- Current entry scene: `res://scenes/street.tscn`
+- Current entry scene: `res://scenes/ui/title_screen.tscn`, which opens `res://scenes/street.tscn`
 - Current player scene: `res://scenes/player.tscn`
-- Current gameplay: move left/right, jump, parallax background, dog sprite state switching
+- Current gameplay: a playable opening (break the chain, chase the car, meet a cat) with dialogue, inventory, save/load and settings
 
 ## Repository Layout
 
 - `project.godot`: project configuration, startup scene, display settings
-- `scenes/`: `.tscn` scene files
-- `scripts/`: GDScript files attached to scenes/nodes
-- `assets/player/`: player PNG art and Godot import metadata
+- `scenes/`: `.tscn` scene files, with `ui/`, `world/` and `npc/` subfolders
+- `scripts/`: GDScript, in matching subfolders, plus `autoload/` (global services), `data/` (resource types) and `story/` (scripted scenes)
+- `data/`: `.tres` content: inventory items and dialogues
+- `translations/game.csv`: all player-facing text
+- `assets/`: art and sound with Godot import metadata. Sources are in `CREDITS.md`
+- `tests/`: automated playthroughs
 - `tmp/learning_curve.md`: compact snapshot of the human collaborator's current Godot skill level and learned concepts
 
 Keep this structure simple. Prefer:
@@ -31,17 +34,24 @@ Keep this structure simple. Prefer:
 Use this Godot binary on this machine:
 
 ```bash
-~/Desktop/Godot_v4.7-stable_linux.x86_64
+~/Desktop/Godot_v4.8-stable_linux.x86_64
 ```
 
 Useful commands:
 
 ```bash
-~/Desktop/Godot_v4.7-stable_linux.x86_64 --path /home/edward/Documents/rpbark
-~/Desktop/Godot_v4.7-stable_linux.x86_64 --headless --path /home/edward/Documents/rpbark --quit
+~/Desktop/Godot_v4.8-stable_linux.x86_64 --path /home/edward/Documents/rpbark
+~/Desktop/Godot_v4.8-stable_linux.x86_64 --headless --path /home/edward/Documents/rpbark --quit
 ```
 
-When making scene or script changes, prefer validating with the headless command before finishing.
+Automated playthroughs, headless, a few seconds:
+
+```bash
+tests/run.sh          # all suites
+tests/run.sh story    # one suite: story, save or controls
+```
+
+When making scene or script changes, run `tests/run.sh` before finishing. It uses its own save files, never the player's.
 
 ## Working Style For This Repo
 
@@ -65,7 +75,11 @@ When making scene or script changes, prefer validating with the headless command
 ## Script Conventions
 
 - Use `_physics_process()` for movement, gravity, and collision logic.
-- Read input through Godot input actions such as `ui_left`, `ui_right`, and `ui_accept` unless there is a clear reason to introduce custom actions.
+- Read gameplay input through the project's own actions: `move_left`, `move_right`, `jump`, `run`, `interact`, `bark`, `inventory`, `pause`. Keep `ui_*` for menus. Sharing them made Space both jump and press buttons.
+- Handle presses in `_unhandled_input()`, so menus and dialogue can consume them first. Poll only what is held, such as movement.
+- Bind keys by physical position and give every action a gamepad button.
+- Wait with a tween's `tween_interval()`, not `get_tree().create_timer()`. The timer keeps counting while the game is paused.
+- Put player-facing text in `translations/game.csv` and use its key. Show button names with `InputPrompts.fill()`.
 - Prefer clear state selection over premature animation/state-machine complexity.
 - Keep exported values and top-level constants easy to tweak during prototyping.
 
@@ -86,8 +100,8 @@ When making scene or script changes, prefer validating with the headless command
 
 Before wrapping up substantial changes:
 
-- run the headless Godot validation command
-- mention whether validation passed
+- run `tests/run.sh`
+- mention whether it passed
 - call out anything that still needs visual tuning in the editor
 
 ## Collaboration Preferences
@@ -106,17 +120,20 @@ Before wrapping up substantial changes:
 ## Current Gameplay References
 
 - Main street scene: `scenes/street.tscn`
+- Opening story, top to bottom: `scripts/story/opening.gd`
 - Player logic: `scripts/player.gd`
+- Story progress and inventory: `scripts/autoload/game_state.gd`
+- Save file: `scripts/autoload/save_game.gd`
 - Procedural parallax band drawing: `scripts/parallax_band.gd`
 - Player art: `assets/player/*.png`
 - Learning snapshot: `tmp/learning_curve.md`
 
 If extending the prototype, likely next steps are:
 
-- collectibles
-- NPC dialogue
+- a longer cat dialogue, with choices
+- collectibles in the street
+- a second location and a way to travel there
 - simple enemies
-- camera polish
 - tile-based terrain
 
 ## Documentation Expectations

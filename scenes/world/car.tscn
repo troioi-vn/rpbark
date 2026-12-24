@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/car.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/street/car/car_sheet.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/street/car/wheel.png" id="3"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine_loop.wav" id="4"]
+
+[node name="Car" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Body" type="Sprite2D" parent="."]
+position = Vector2(0, -75)
+texture = ExtResource("2")
+hframes = 2
+
+[node name="BackWheel" type="Sprite2D" parent="."]
+position = Vector2(-112, -25)
+texture = ExtResource("3")
+
+[node name="FrontWheel" type="Sprite2D" parent="."]
+position = Vector2(112, -25)
+texture = ExtResource("3")
+
+[node name="Engine" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(0, -50)
+stream = ExtResource("4")
+volume_db = -14.0
+max_distance = 1800.0
+bus = &"Effects"

@@ -1,14 +1,12 @@
+class_name StaminaHud
 extends Control
 
-@onready var player := $"../../Player"
 @onready var stamina_bar: ProgressBar = %StaminaBar
 
 
-func _ready() -> void:
-	stamina_bar.min_value = 0.0
-	stamina_bar.max_value = player.max_stamina
-	stamina_bar.value = player.stamina
+func setup(player: Player) -> void:
 	player.stamina_changed.connect(_on_player_stamina_changed)
+	_on_player_stamina_changed(player.stamina, player.max_stamina)
 
 
 func _on_player_stamina_changed(current: float, maximum: float) -> void:
