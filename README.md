@@ -1,48 +1,51 @@
 # R.P.Bark
 
-R.P.Bark is a pixel art side-scrolling RPG prototype from a dog's point of view, built in Godot 4.7.
+R.P.Bark is a pixel art side-scrolling RPG prototype from a dog's point of view, built in Godot 4.8.
 
-Right now this repository is the game's scaffold: a small playable foundation with movement, stamina-backed running, jumping, visual barking, parallax background layers, dog sprite state switching, and a tiny pause/save/load menu. The goal is to keep that base simple, readable, and easy to extend into a real RPG.
+Your owners leave you chained to a post, get in the car and drive away. Break the chain. Chase the car. You won't catch it. Then you meet a cat.
 
-## Current State
+This repository is the starting scaffold for a larger RPG: the opening scene plus the systems the rest of the game will need.
 
-- engine: Godot `4.7.x`
-- main scene: `res://scenes/street.tscn`
-- player scene: `res://scenes/player.tscn`
-- current gameplay: walk, stamina-backed run, jump, bark a visual sound wave, collide with terrain, view parallax scenery, save/load player position and stamina from the Esc menu
+## Controls
 
-## Run Locally
+| Action | Keyboard | Gamepad |
+| --- | --- | --- |
+| Move | Arrows or A / D | Left stick or d-pad |
+| Jump (hold to go higher) | Space | A |
+| Run | Hold Shift | Hold X or right trigger |
+| Interact, next line | E | Y |
+| Bark | B | B |
+| Inventory | I or Tab | Back |
+| Pause | Esc | Start |
 
-Use the local Godot binary noted in `AGENTS.md`:
+Settings has an option to tap run instead of holding it.
+
+## Run locally
 
 ```bash
-~/Desktop/Godot_v4.7-stable_linux.x86_64 --path /home/edward/Documents/rpbark
+~/Desktop/Godot_v4.8-stable_linux.x86_64 --path /home/edward/Documents/rpbark
 ```
 
-Headless validation:
+Tests play the game headless with simulated input:
 
 ```bash
-~/Desktop/Godot_v4.7-stable_linux.x86_64 --headless --path /home/edward/Documents/rpbark --quit
+tests/run.sh
 ```
 
-## Repository Layout
+If your Godot binary is somewhere else, set `GODOT=/path/to/godot`.
 
-- `project.godot`: Godot project configuration
-- `scenes/`: game scenes
-- `scripts/`: GDScript behavior
-- `assets/`: art and imported asset metadata
-- `tmp/learning_curve.md`: shared notes about current Godot learning progress
+## Repository layout
 
-## Near-Term Direction
+- `scenes/`, `scripts/`: the game
+- `data/`: inventory items and dialogues
+- `translations/game.csv`: all text
+- `assets/`: art and sound, credited in [CREDITS.md](CREDITS.md)
+- `docs/`: how each system works, starting at [docs/index.md](docs/index.md)
+- `tests/`: automated playthroughs
 
-- grow the prototype into an RPG-friendly foundation
-- add collectibles, NPC dialogue, and simple enemies
-- improve camera feel and level structure
-- move toward tile-based terrain and richer world interactions
+## Next steps
 
-## Development Notes
-
-- keep scenes small and understandable
-- prefer composition over giant scripts
-- separate visuals from gameplay collision
-- validate substantial scene or script changes with headless Godot before wrapping up
+- a longer cat dialogue, with choices
+- collectibles in the street
+- a second location
+- simple enemies

@@ -6,6 +6,8 @@ This document describes the current environment scene for `R.P.Bark`.
 
 - Main environment scene: `res://scenes/street.tscn`
 - Player scene instanced into it: `res://scenes/player.tscn`
+- Parallax background: `res://scenes/world/street_background.tscn`, shared with the title screen
+- Level script: `res://scripts/world/street.gd`
 - Procedural far band script: `res://scripts/parallax_band.gd`
 
 ## Purpose
@@ -18,27 +20,23 @@ It is responsible for:
 - instancing the player into the world
 - defining the walkable ground
 - providing layered depth through parallax
-- holding lightweight prototype UI such as the control hint label and pause menu
+- hosting the opening: chain, car, owners, traffic light and cat
+- setting the camera limit and restoring a loaded player
 
-It is not yet responsible for:
-
-- NPCs
-- enemies
-- collectibles
-- dialogue triggers
-- level transitions
-- interaction zones
+It is not yet responsible for enemies, collectibles or level transitions.
 
 ## Scene Structure
 
 Current high-level structure:
 
 - `Street` as the root `Node2D`
-- `ParallaxBackground` for scenic layers
+- `Background` for scenic layers
 - `Ground` as the main `StaticBody2D` floor
-- optional `Platform` for prototype collision experiments
+- `Platform` for two one-way ledges by the cafe wall: the dog runs past them and can jump on top
+- `Edges` to stop the dog at both ends of the street
 - `Player` as an instanced scene
-- `CanvasLayer` for screen-fixed UI
+- `GameUI` for screen-fixed UI
+- `Opening` for the story, see [Opening](./opening.md)
 
 This keeps scenery, collision, actor logic, and UI clearly separated.
 
@@ -69,7 +67,7 @@ The ground is the gameplay truth for scene length.
 
 - `Ground/CollisionShape2D` defines the real walkable extent
 - `Ground/Soil` and `Ground/Top` should always match that extent visually
-- `Player/Camera2D.limit_right` must be sized from the gameplay extent, not only from the art width
+- `WIDTH` in `street.gd` sets the camera's right limit and must match the ground
 
 Practical rule:
 
@@ -125,7 +123,6 @@ When editing the street scene:
 ## Likely Next Extensions
 
 - collectible pickups placed along the street
-- one NPC with a simple dialogue trigger
 - simple enemy patrol on the ground plane
 - camera polish near scene edges
 - tile-based replacement for parts of the current hand-placed ground

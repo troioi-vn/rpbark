@@ -27,21 +27,22 @@ git status --short
 
 Review anything that will be part of the release commit. If `project.godot` changed, make sure the changes are intentional.
 
-Run headless Godot validation:
+Run the automated playthroughs:
 
 ```bash
-~/Desktop/Godot_v4.7-stable_linux.x86_64 --headless --path /home/edward/Documents/rpbark --quit
+tests/run.sh
 ```
 
 Open the game once and do a quick smoke test:
 
 ```bash
-~/Desktop/Godot_v4.7-stable_linux.x86_64 --path /home/edward/Documents/rpbark
+~/Desktop/Godot_v4.8-stable_linux.x86_64 --path /home/edward/Documents/rpbark
 ```
 
 Check the current prototype basics:
 
-- game starts in `res://scenes/street.tscn`
+- the game starts on the title screen
+- the opening plays from the goodbye to the cat's "Hello."
 - dog can walk left/right
 - dog can run and stamina behaves reasonably
 - dog can jump
@@ -66,6 +67,8 @@ For later releases:
 
 ## 3. Export Windows And Linux Builds
 
+Install the export templates for the exact Godot version first: Editor > Manage Export Templates.
+
 The local Godot export presets are currently in `export_presets.cfg`, which is ignored by Git. That means each release machine should verify the presets before exporting.
 
 Expected local preset names:
@@ -83,8 +86,8 @@ mkdir -p ../../tmp/rpbark-v0.0.1-alpha.0/linux
 Export release builds:
 
 ```bash
-~/Desktop/Godot_v4.7-stable_linux.x86_64 --headless --path /home/edward/Documents/rpbark --export-release "Windows Desktop" ../../tmp/rpbark-v0.0.1-alpha.0/windows/R.P.Bark.exe
-~/Desktop/Godot_v4.7-stable_linux.x86_64 --headless --path /home/edward/Documents/rpbark --export-release "Linux" ../../tmp/rpbark-v0.0.1-alpha.0/linux/R.P.Bark.x86_64
+~/Desktop/Godot_v4.8-stable_linux.x86_64 --headless --path /home/edward/Documents/rpbark --export-release "Windows Desktop" ../../tmp/rpbark-v0.0.1-alpha.0/windows/R.P.Bark.exe
+~/Desktop/Godot_v4.8-stable_linux.x86_64 --headless --path /home/edward/Documents/rpbark --export-release "Linux" ../../tmp/rpbark-v0.0.1-alpha.0/linux/R.P.Bark.x86_64
 ```
 
 Zip the platform folders for upload:
@@ -125,7 +128,7 @@ First test alpha for the tiny side-scrolling RPG prototype.
 
 ## Test Notes
 
-- exported from Godot 4.7
+- exported from Godot 4.8
 - smoke-tested on Linux before upload
 ```
 

@@ -104,6 +104,24 @@ Comfort level:
 - learned the basic idea of desktop export
 - upgraded the local project baseline from Godot 4.6.2 to Godot 4.7 and refreshed docs/config references
 
+- upgraded from Godot 4.7 to 4.8
+- built the first real scene: goodbye, chain puzzle, scripted chase, first NPC dialogue
+- added a title screen, settings, translations, sound, a versioned save file and automated playthroughs
+
+## Introduced On 2026-12-24, Worth Reading Through
+
+These arrived in one big session, so they are new in the repo but not yet practiced:
+
+- autoloads as global services (`scripts/autoload/`)
+- custom `Resource` types for content (`scripts/data/`, `data/`)
+- `await` with tweens to write a story from top to bottom (`scripts/story/opening.gd`)
+- `Area2D` triggers and named physics layers (`scripts/world/interactable.gd`)
+- groups as a loose "who can hear this" list (`bark_listeners`)
+- `_unhandled_input()` versus polling, and why menus need to consume events first
+- one-way platforms
+
+A good first exercise: add a third line to `data/dialogue/cat_hello.tres`, then add a new item.
+
 ## Tools / Editor Ideas Touched
 
 - Godot editor
@@ -155,15 +173,13 @@ If the player can stand on it, the node should usually live in world space rathe
 
 ## Things Not Yet Learned Deeply
 
-- custom input map setup
 - tilemaps / tilesets
 - animation player vs animated sprite vs sprite-sheet import workflow at a broader level
 - enemies and combat
 - collectibles and scoring
-- dialogue systems
-- sound and music
+- dialogue systems with choices
+- music
 - UI systems with `Control`
-- broader save/load design for many values and versioned save data
 - instancing many gameplay objects dynamically
 - finite state machines
 - physics layers and masks
@@ -172,11 +188,10 @@ If the player can stand on it, the node should usually live in world space rathe
 ## Good Next Steps
 
 - add a collectible coin
-- add a simple NPC with one dialogue line
+- extend the cat's dialogue
 - add an enemy that moves back and forth
 - learn signals through pickup detection
 - create a small tile-based level
-- add sound effects for jump / pickup
 - practice one editor-driven task and one code-driven task in the same session to strengthen the scene/script mental bridge
 
 ## Collaboration Notes For Future Sessions

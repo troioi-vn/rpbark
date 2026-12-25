@@ -14,9 +14,11 @@ The goal is not to mirror the code line by line. The goal is to explain the part
 
 ## Docs
 
-- [Player System](./player.md): movement, run toggle, animation states, sprite-sheet assumptions, and tuning notes for the player character.
-- [Street Scene](./scene.md): environment layout, parallax rules, ground/camera ownership, and scene-maintenance notes for the current playable street.
-- [Pause Menu](./pause_menu.md): Esc menu behavior, pause rules, and the tiny save/load loop.
+- [Opening](./opening.md): the goodbye, the chain, the chase and the cat, with the numbers that matter when tuning.
+- [Player System](./player.md): movement, jump, run and stamina, barking, interaction, animation rules.
+- [Street Scene](./scene.md): layout, parallax rules, ground and camera ownership.
+- [UI, Dialogue And Text](./ui.md): HUD, menus, dialogue, translations, button prompts, sound.
+- [Saving](./saving.md): story progress, checkpoints, the save file and settings.
 - [Release Protocol](./release.md): manual versioning, export, release notes, tag, and GitHub pre-release checklist.
 
 ## Notes
